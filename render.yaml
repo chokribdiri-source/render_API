@@ -3,6 +3,16 @@ services:
     name: trading-bot
     env: python
     plan: free
+    region: oregon
     branch: main
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn render_main:app --host=0.0.0.0 --port=$PORT
+    envVars:
+      - key: BINANCE_API_KEY
+        sync: false
+      - key: BINANCE_API_SECRET
+        sync: false
+      - key: USE_TESTNET
+        value: true
+      - key: LOG_LEVEL
+        value: INFO
